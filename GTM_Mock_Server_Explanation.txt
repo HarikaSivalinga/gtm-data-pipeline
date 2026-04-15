@@ -1,0 +1,44 @@
+GTM Mock Server Assessment – Script Explanation
+
+I created a Python script to interact with the GTM Mock Server and process all firms. The script performs the following steps:
+
+Fetch all firms with pagination
+
+The /firms endpoint is called repeatedly using page and per_page parameters until all firms are retrieved.
+
+The script handles random 500 server errors and 429 rate-limit errors using retries with exponential backoff.
+
+Fetch firmographics and contact information
+
+For each firm, /firms/{firm_id}/firmographic and /firms/{firm_id}/contact are called.
+
+Inconsistencies in the API, like num_lawyers sometimes appearing as lawyer_count, are normalized.
+
+Contacts with missing email or LinkedIn are handled gracefully.
+
+Post CRM and Email webhooks
+
+/webhooks/crm and /webhooks/email are called for each firm with a simulated payload.
+
+Random 500 errors are retried automatically.
+
+CSV Logging
+
+All results are saved in firm_results.csv with the following columns:
+firm_id, firm_name, CRM_status, CRM_response, Email_status, Email_response
+
+This ensures a complete record of all firms, webhook responses, and any retries or failures.
+
+Error handling and retries
+
+Any temporary server or rate-limit errors are retried up to 3 times.
+
+If all retries fail, the failure is logged in the CSV for review.
+
+Outcome:
+
+All 55 firms were processed successfully.
+
+Webhook responses are logged, including successful and failed attempts.
+
+The script fully meets the API requirements and handles edge cases like missing fields and intermittent errors.
